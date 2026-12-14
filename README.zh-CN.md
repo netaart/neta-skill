@@ -33,13 +33,13 @@ neta auth whoami
 **方式一：一行命令安装（自动识别本地已安装的 AI 助手）**
 
 ```bash
-npx skills add atou42/neta-skill
+npx skills add netaart/neta-skill
 ```
 
 **方式二：手动复制到对应助手的本地 Skill 目录**
 
 ```bash
-git clone https://github.com/atou42/neta-skill.git
+git clone https://github.com/netaart/neta-skill.git
 
 # Claude Code
 mkdir -p ~/.claude/skills && cp -R neta-skill/skills/neta ~/.claude/skills/neta

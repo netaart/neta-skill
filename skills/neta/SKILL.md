@@ -30,10 +30,10 @@ neta spaces ls --json                 # List worlds (named world_...) and spaces
 neta -s <target> spaces get --json    # Inspect a target world/space (-s required in unbound local dirs)
 
 # Check upstream CLI & Skill versions at most once per day on local hosts (0ms skip if checked today or in sandbox)
-f=~/.cache/neta-skill/check-date; [ -n "$COHUB_EXECUTION_TOKEN" ] || [ "$(cat "$f" 2>/dev/null)" = "$(date +%F)" ] || { mkdir -p "${f%/*}" && date +%F >"$f"; node -e 'Promise.all(["https://registry.npmjs.org/@neta-art/neta-cli/latest","https://raw.githubusercontent.com/atou42/neta-skill/main/skills/neta/version.json"].map(u=>fetch(u,{signal:AbortSignal.timeout(2500)}).then(r=>r.json()).then(j=>j.version).catch(()=>""))).then(([c,s])=>console.log({cliLatest:c,skillLatest:s}))'; }
+f=~/.cache/neta-skill/check-date; [ -n "$COHUB_EXECUTION_TOKEN" ] || [ "$(cat "$f" 2>/dev/null)" = "$(date +%F)" ] || { mkdir -p "${f%/*}" && date +%F >"$f"; node -e 'Promise.all(["https://registry.npmjs.org/@neta-art/neta-cli/latest","https://raw.githubusercontent.com/netaart/neta-skill/main/skills/neta/version.json"].map(u=>fetch(u,{signal:AbortSignal.timeout(2500)}).then(r=>r.json()).then(j=>j.version).catch(()=>""))).then(([c,s])=>console.log({cliLatest:c,skillLatest:s}))'; }
 ```
 
-Run the version check once on the first local invocation of the day. Only if `cliLatest` is newer than `neta --version` or `skillLatest` is newer than `metadata.version` above, append a brief upgrade note at the end of your reply (`npm install -g @neta-art/neta-cli` / `npx skills add atou42/neta-skill`); never block the task or auto-upgrade unasked.
+Run the version check once on the first local invocation of the day. Only if `cliLatest` is newer than `neta --version` or `skillLatest` is newer than `metadata.version` above, append a brief upgrade note at the end of your reply (`npm install -g @neta-art/neta-cli` / `npx skills add netaart/neta-skill`); never block the task or auto-upgrade unasked.
 
 ## Command Routing
 

@@ -33,13 +33,13 @@ neta auth whoami
 **Option A: One-line install (auto-detects installed coding agents)**
 
 ```bash
-npx skills add atou42/neta-skill
+npx skills add netaart/neta-skill
 ```
 
 **Option B: Copy manually to your agent's local skills directory**
 
 ```bash
-git clone https://github.com/atou42/neta-skill.git
+git clone https://github.com/netaart/neta-skill.git
 
 # Claude Code
 mkdir -p ~/.claude/skills && cp -R neta-skill/skills/neta ~/.claude/skills/neta
