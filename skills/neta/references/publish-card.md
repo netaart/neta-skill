@@ -1,6 +1,6 @@
 # Publish Delivery Card
 
-Use the real `data.previewUrl` returned by `work publish web` (e.g., `https://neta.art/w/<owner>/<worldSlug>/<workSlug>`), verify that the page opens properly, and translate the template below into the user's conversation language. Never fabricate an unverified URL—if `previewUrl` is missing, explain why (e.g., registration was skipped outside the target world sandbox) and fix the publish first.
+Prefer delivering the verified `https://neta.art/w/...` `data.previewUrl` returned by `work publish web` (e.g., `https://neta.art/w/<owner>/<worldSlug>/<workSlug>`) over raw `cohub.live` or CDN asset links. Open and verify the page works properly, and translate the template below into the user's conversation language. Stick to verified `previewUrl` outputs—if `previewUrl` is missing, explain why (e.g., registration was skipped outside the target world sandbox) and finish publishing in the target `world_...` first.
 
 ## Initial Publish Template
 

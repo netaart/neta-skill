@@ -1,7 +1,7 @@
 ---
 name: neta
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
   language: "en"
   cli: "@neta-art/neta-cli"
 description: >-
@@ -19,7 +19,7 @@ Use `neta` (`@neta-art/neta-cli`, requires Node ≥ 24). Reply and fill user-fac
 1. **Host & remote-management commands** (`auth`, `spaces`, `models`, `tasks`, `runtime`, `run`, `prompt`, and `neta -s <target> generate`): run directly on the local machine using `~/.config/cohub/auth.json`. Both `-s <target>` and `<target>:<path>` accept `world_...` (resolved automatically to that world's Space ID), `<spaceId>`, `<owner>/<slug>`, and `home`.
 2. **World workspace commands** (`config`, `world`, `phase`, `phone`, `document`, `atom`, `work`, `roleplay`, `generate <media>`, `narrating`, `reveal`, `seed`, `questionnaire`, `artifact`, `find`): read/write the world directory (`/workspace` in the cloud) and require sandbox-injected `COHUB_SPACE_ID` and `COHUB_EXECUTION_TOKEN` for online work registration, cover screenshots, world slugs, and world media works.
    - **Inside a Neta world cloud sandbox**: run `node /mods/neta/neta <cmd> …` directly.
-   - **From a local machine targeting a remote Neta world**: transfer files with `neta -s <worldId|spaceId> spaces files …`, and execute world commands inside `/workspace` via `neta -s <worldId|spaceId> run -- node /mods/neta/neta <cmd> …`. Never run `work publish` or world mutations bare in an ordinary local project folder (it mutates local disk and skips online registration).
+   - **From a local machine targeting a remote Neta world**: transfer files with `neta -s <worldId|spaceId> spaces files …`, and execute world commands inside `/workspace` via `neta -s <worldId|spaceId> run -- node /mods/neta/neta <cmd> …`. Prefer running `work publish` and world mutations inside the remote world via `run --` rather than bare in an ordinary local project folder (which only writes local disk and skips online registration).
 
 ## Environment & Target Spaces
 
@@ -37,9 +37,11 @@ Run the version check once on the first local invocation of the day. Only if `cl
 
 ## Command Routing
 
-Check exact flags and JSON schemas with `neta <cmd> --help` or `neta help <topic>`. Write commands (`atom add/update/mv`, `roleplay`, `config set`) read one JSON object per line (NDJSON) from stdin; never hand-edit `.neta/` or `works/*.json`.
+Check exact flags and JSON schemas with `neta <cmd> --help` or `neta help <topic>`. Write commands (`atom add/update/mv`, `roleplay`, `config set`) read one JSON object per line (NDJSON) from stdin; prefer these CLI commands over hand-editing `.neta/` or `works/*.json`.
 
-Structured world entities (`world/characters/*.md`, `world/locations/*.md`, `world/events/*.md`, `world/props/*.md`, relations, and `@CharacterName` cover references) and world works (`works/*.json` via `work import`, `generate`, or `work publish`) must be created or updated through `node /mods/neta/neta atom|work|reveal …` (via `neta -s <worldId> run -- …` remotely) rather than raw `spaces files cp` uploads.
+For structured world entities (`world/characters/*.md`, `world/locations/*.md`, `world/events/*.md`, `world/props/*.md`, relations, `@CharacterName` cover references) and Neta works (`works/*.json`, roleplays, web works), prefer `node /mods/neta/neta atom|work|roleplay|generate|reveal …` inside an existing Neta world (`world_...`, via `neta -s <worldId> run -- …` from a local host) over raw `spaces files cp` uploads.
+
+When publishing to **Neta (`neta.art`) or Neta Community**, prefer `node /mods/neta/neta work publish web` inside an existing `world_...` world (returns `https://neta.art/w/<owner>/<worldSlug>/<workSlug>` with public visibility and cover screenshot) over forwarded Cohub CLI commands (`neta apps publish`, plural `neta works publish`, or `neta spaces create`, which target plain Cohub spaces and return `cohub.live` URLs); see [publish.md](references/publish.md).
 
 | Domain | Commands | Help Topics / References |
 | --- | --- | --- |
