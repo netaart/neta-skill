@@ -64,14 +64,18 @@ mkdir -p ~/.agents/skills && cp -R neta-skill/skills/neta ~/.agents/skills/neta
 
 ```text
 skills/neta/
-├── SKILL.md                   # Skill 主入口（执行边界、命令路由与公开参考空间）
+├── SKILL.md                   # Skill 主入口（目标校验闸门、执行边界与命令路由）
 ├── version.json               # 版本信息
-└── references/
-    ├── generate.md            # 本机落盘生成与世界内多模态作品生成
-    ├── publish.md             # 从本机到 Neta 世界沙箱的网页作品发布与更新
-    ├── publish-qa.md          # 页面路径、小手机视口与分享预览验收
-    ├── publish-card.md        # 发布完成后的标准交付信息模板
-    └── runtime.md             # 本地目录与多宿主会话的 Runtime 云端同步
+├── references/
+│   ├── generate.md            # 本机落盘生成与世界内多模态作品生成
+│   ├── publish.md             # 从本机到 Neta 世界沙箱的网页作品发布与更新
+│   ├── publish-qa.md          # 页面路径、小手机视口与分享预览验收
+│   ├── publish-card.md        # 发布完成后的标准交付信息模板
+│   └── runtime.md             # 本地目录与多宿主会话的 Runtime 云端同步
+└── scripts/
+    ├── target_guard.py        # 校验目标是否为真实 Neta 世界（world_...）
+    ├── update.py              # 网页作品原地更新两步命令规划器
+    └── references.py          # 公开参考空间主题索引
 ```
 
 ## 相关链接

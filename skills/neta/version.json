@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "neta",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "language": "en",
   "cli": "@neta-art/neta-cli"
 }

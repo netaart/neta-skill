@@ -64,14 +64,18 @@ Once installed, prompt your agent naturally in English, Chinese, or any language
 
 ```text
 skills/neta/
-├── SKILL.md                   # Entrypoint (execution boundaries, routing & public reference spaces)
+├── SKILL.md                   # Entrypoint (target gate, execution boundaries & routing)
 ├── version.json               # Skill version metadata
-└── references/
-    ├── generate.md            # Local asset generation vs. in-world multimodal works
-    ├── publish.md             # End-to-end publishing and updating of Neta world web works
-    ├── publish-qa.md          # Relative paths, world phone viewport & share-preview QA
-    ├── publish-card.md        # Delivery summary templates for new and updated works
-    └── runtime.md             # Local workspace & multi-harness Runtime sync
+├── references/
+│   ├── generate.md            # Local asset generation vs. in-world multimodal works
+│   ├── publish.md             # End-to-end publishing and updating of Neta world web works
+│   ├── publish-qa.md          # Relative paths, world phone viewport & share-preview QA
+│   ├── publish-card.md        # Delivery summary templates for new and updated works
+│   └── runtime.md             # Local workspace & multi-harness Runtime sync
+└── scripts/
+    ├── target_guard.py        # Verify target resolves to a real Neta World (world_...)
+    ├── update.py              # Two-step upload + publish argv planner for Neta web works
+    └── references.py          # Public reference Space topic index
 ```
 
 ## Links
